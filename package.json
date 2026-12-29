@@ -1,0 +1,32 @@
+{
+  "name": "claude-local-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yerel dosyalarla çalışan Claude masaüstü asistanı",
+  "author": "Claude Local Assistant",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+    "mammoth": "^1.11.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.local.claudeassistant",
+    "productName": "Claude Local Assistant",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "${productName}-${version}-Setup.${ext}"
+    }
+  }
+}

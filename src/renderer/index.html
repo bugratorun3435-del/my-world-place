@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+    <title>Claude Local Assistant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="titlebar">
+        <div class="brand">
+          <div class="mark">C</div>
+          <span>Local Assistant</span>
+        </div>
+        <button id="settingsButton" class="icon-button" title="Ayarlar">⚙</button>
+      </header>
+
+      <aside class="sidebar">
+        <button id="addFilesButton" class="add-button">
+          <span>＋</span> Dosya ekle
+        </button>
+        <div class="section-label">BAĞLAM</div>
+        <div id="fileList" class="file-list">
+          <div class="empty-files">Henüz dosya eklenmedi</div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="clearFilesButton" class="text-button">Listeyi temizle</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <div class="composer">
+          <div class="prompt-wrap">
+            <textarea id="prompt" rows="3" placeholder="Dosyalar hakkında ne öğrenmek istiyorsun?"></textarea>
+          </div>
+          <div class="actions">
+            <select id="model" title="Claude modeli">
+              <option value="claude-sonnet-4-20250514">Claude Sonnet 4</option>
+              <option value="claude-3-7-sonnet-20250219">Claude 3.7 Sonnet</option>
+              <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+            </select>
+            <button id="runButton" class="run-button">Claude’a Sor <span>→</span></button>
+          </div>
+        </div>
+
+        <div id="status" class="status hidden"></div>
+        <article id="result" class="result">
+          <div class="welcome">
+            <div class="welcome-mark">C</div>
+            <h1>Yerel dosyalarını Claude’a bağla</h1>
+            <p>Metin, PDF, Word veya kod dosyalarını ekle, ardından özet, karşılaştırma veya aksiyon çıkarma iste.</p>
+          </div>
+        </article>
+        <footer class="result-footer hidden" id="resultFooter">
+          <span id="fileCount"></span>
+          <button id="exportButton" class="text-button">Markdown olarak indir</button>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="settingsDialog">
+      <form method="dialog" class="settings-card">
+        <h2>API Ayarları</h2>
+        <p>API anahtarın Windows güvenli depolama alanında tutulur.</p>
+        <label for="apiKey">Anthropic API anahtarı</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-..." />
+        <div class="settings-actions">
+          <button id="getKeyButton" type="button" class="text-button">Console’da anahtar al</button>
+          <span></span>
+          <button value="cancel" class="text-button">İptal</button>
+          <button id="saveKeyButton" value="default" class="run-button">Kaydet</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
